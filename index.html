@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayı Tahmin Oyunu</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 400px; }
+        h2 { color: #1a73e8; }
+        input { width: 80%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        button { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; width: 85%; }
+        button:hover { background: #1557b0; }
+        #mesaj { margin-top: 15px; font-weight: bold; min-height: 1.2em; }
+        .stats { color: #555; font-size: 0.9rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Sayı Tahmin Oyunu</h2>
+    <p id="bilgi">1-100 arası bir sayı tuttum!</p>
+    <input type="number" id="tahminInput" placeholder="Tahmininiz...">
+    <button onclick="tahminEt()">Tahmin Et</button>
+    <p id="mesaj"></p>
+    <div class="stats">
+        Seviye: <span id="seviye">1</span> | Kalan Hak: <span id="hak">10</span>
+    </div>
+</div>
+
+<script>
+    let maxDeger = 100;
+    let hak = 10;
+    let seviye = 1;
+    let hedefSayi = Math.floor(Math.random() * maxDeger) + 1;
+
+    function tahminEt() {
+        const input = document.getElementById("tahminInput");
+        const mesaj = document.getElementById("mesaj");
+        const tahmin = parseInt(input.value);
+
+        if (isNaN(tahmin)) {
+            mesaj.innerText = "Lütfen bir sayı girin!";
+            return;
+        }
+
+        hak--;
+
+        if (tahmin === hedefSayi) {
+            alert("TEBRİKLER! Doğru bildiniz. Bir sonraki seviyeye geçiliyor...");
+            seviye++;
+            maxDeger += 100;
+            oyunuSifirla();
+        } else if (tahmin < hedefSayi) {
+            mesaj.style.color = "red";
+            mesaj.innerText = "Daha BÜYÜK bir sayı girin!";
+        } else {
+            mesaj.style.color = "red";
+            mesaj.innerText = "Daha KÜÇÜK bir sayı girin!";
+        }
+
+        if (hak === 0 && tahmin !== hedefSayi) {
+            alert("Hakkınız bitti! Sayı " + hedefSayi + " idi. Oyun yeniden başlıyor.");
+            maxDeger = 100;
+            seviye = 1;
+            oyunuSifirla();
+        }
+
+        guncelleEkran();
+        input.value = "";
+        input.focus();
+    }
+
+    function oyunuSifirla() {
+        hak = 10;
+        hedefSayi = Math.floor(Math.random() * maxDeger) + 1;
+        document.getElementById("mesaj").innerText = "";
+        guncelleEkran();
+    }
+
+    function guncelleEkran() {
+        document.getElementById("hak").innerText = hak;
+        document.getElementById("seviye").innerText = seviye;
+        document.getElementById("bilgi").innerText = `1-${maxDeger} arası bir sayı tuttum!`;
+    }
+</script>
+
+</body>
+</html>
